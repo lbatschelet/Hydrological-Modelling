@@ -21,6 +21,14 @@ Ex03 `snow_step` is not rewritten. `snow_ros.py` calls it, then adds optional me
 
 Pass `k_ros=0` to turn it off. Threaded through `pathways.simulate` and the HRU runners.
 
+Calibrate / diagnose:
+
+```bash
+python optimise_ros.py   # ROS days from model SWE; fit k_ros on peak windows; Feb 2020 sweep plot
+```
+
+Writes `ros_fit.txt` and `figures/ros_k_sweep_*.png`. Station snow depth at EBK is too sparse to use as the pack flag — diagnosis uses a catchment-mean snow store (`k_ros=0`) instead.
+
 ## Pathways model
 
 ```
@@ -28,6 +36,13 @@ P, T → interception → snow → soil
                               ├─ overflow ──► Q (direct or routed k_fast)
                               ├─ interflow ─► Q
                               └─ f_gw · drainage → GW → Q
+```
+
+Water balance (should close): `ΣP = ΣQ + ΣET + ΔS` with
+`S = interception + SWE + soil + fast + GW`.
+
+```bash
+python check_water_balance.py
 ```
 
 ## Peaks without wrecking low flows

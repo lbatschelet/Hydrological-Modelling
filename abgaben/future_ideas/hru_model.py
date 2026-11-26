@@ -50,6 +50,7 @@ def _accumulate(
     k_ros: float,
     catchment_q: list[float],
     catchment_et: list[float],
+    catchment_stores: dict[str, list[float]] | None = None,
 ) -> list[float]:
     result = simulate(
         precip,
@@ -69,7 +70,20 @@ def _accumulate(
     for i, q in enumerate(result["Q"]):
         catchment_q[i] += weight * q
         catchment_et[i] += weight * result["ET"][i]
+        if catchment_stores is not None:
+            for key, series in catchment_stores.items():
+                series[i] += weight * result[key][i]
     return result["Q"]
+
+
+def _empty_stores(n: int) -> dict[str, list[float]]:
+    return {
+        "interception": [0.0] * n,
+        "swe": [0.0] * n,
+        "soil": [0.0] * n,
+        "fast": [0.0] * n,
+        "groundwater": [0.0] * n,
+    }
 
 
 def simulate_hrus(
@@ -99,15 +113,22 @@ def simulate_hrus(
     n = len(precip)
     catchment_q = [0.0] * n
     catchment_et = [0.0] * n
+    catchment_stores = _empty_stores(n)
 
     for name, weight in weights.items():
         by_hru[name] = _accumulate(
             precip, temperature, pet, weight, params[name],
             mf=mf, tt=tt, direct_overflow=direct_overflow, k_ros=k_ros,
             catchment_q=catchment_q, catchment_et=catchment_et,
+            catchment_stores=catchment_stores,
         )
 
-    return {"Q": catchment_q, "ET": catchment_et, "Q_by_hru": by_hru}
+    return {
+        "Q": catchment_q,
+        "ET": catchment_et,
+        "Q_by_hru": by_hru,
+        **catchment_stores,
+    }
 
 
 def simulate_cover_elevation(
@@ -144,6 +165,7 @@ def simulate_cover_elevation(
     n = len(precip)
     catchment_q = [0.0] * n
     catchment_et = [0.0] * n
+    catchment_stores = _empty_stores(n)
 
     for band in bands:
         assert isinstance(band, ElevBand)
@@ -157,9 +179,15 @@ def simulate_cover_elevation(
                 precip, t_band, pet, weight, params[cover],
                 mf=mf, tt=tt, direct_overflow=direct_overflow, k_ros=k_ros,
                 catchment_q=catchment_q, catchment_et=catchment_et,
+                catchment_stores=catchment_stores,
             )
 
-    return {"Q": catchment_q, "ET": catchment_et, "Q_by_hru": by_hru}
+    return {
+        "Q": catchment_q,
+        "ET": catchment_et,
+        "Q_by_hru": by_hru,
+        **catchment_stores,
+    }
 
 
 def param_summary(params: dict[str, HruParams]) -> str:
