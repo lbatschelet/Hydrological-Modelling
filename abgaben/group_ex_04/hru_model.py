@@ -48,6 +48,7 @@ def _accumulate(
     tt: float,
     direct_overflow: bool,
     k_ros: float,
+    et_scale: float,
     catchment_q: list[float],
     catchment_et: list[float],
     catchment_stores: dict[str, list[float]] | None = None,
@@ -66,6 +67,7 @@ def _accumulate(
         f_gw=params.f_gw,
         direct_overflow=direct_overflow,
         k_ros=k_ros,
+        et_scale=et_scale,
     )
     for i, q in enumerate(result["Q"]):
         catchment_q[i] += weight * q
@@ -97,6 +99,7 @@ def simulate_hrus(
     tt: float = DEFAULT_TT,
     direct_overflow: bool = DEFAULT_DIRECT_OVERFLOW,
     k_ros: float = DEFAULT_K_ROS_HRU,
+    et_scale: float = 1.0,
 ) -> dict[str, list[float] | dict[str, list[float]]]:
     """
     Run each cover HRU on the same forcing; return catchment Q = Σ w_i Q_i.
@@ -119,6 +122,7 @@ def simulate_hrus(
         by_hru[name] = _accumulate(
             precip, temperature, pet, weight, params[name],
             mf=mf, tt=tt, direct_overflow=direct_overflow, k_ros=k_ros,
+            et_scale=et_scale,
             catchment_q=catchment_q, catchment_et=catchment_et,
             catchment_stores=catchment_stores,
         )
@@ -145,6 +149,7 @@ def simulate_cover_elevation(
     tt: float = DEFAULT_TT,
     direct_overflow: bool = DEFAULT_DIRECT_OVERFLOW,
     k_ros: float = DEFAULT_K_ROS_HRU,
+    et_scale: float = 1.0,
 ) -> dict[str, list[float] | dict[str, list[float]]]:
     """
     Cover × elevation under independence: w = w_cover · w_band.
@@ -178,6 +183,7 @@ def simulate_cover_elevation(
             by_hru[key] = _accumulate(
                 precip, t_band, pet, weight, params[cover],
                 mf=mf, tt=tt, direct_overflow=direct_overflow, k_ros=k_ros,
+                et_scale=et_scale,
                 catchment_q=catchment_q, catchment_et=catchment_et,
                 catchment_stores=catchment_stores,
             )

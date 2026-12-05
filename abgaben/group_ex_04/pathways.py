@@ -40,12 +40,15 @@ def day_step(
     f_gw: float,
     direct_overflow: bool = False,
     k_ros: float = DEFAULT_K_ROS,
+    et_scale: float = 1.0,
 ) -> tuple[float, float, float, float, float, float, float]:
     """Return I, SWE, soil, fast, GW, discharge and total ET."""
     interception, throughfall, et_i = interception_step(interception, precip, pet, imax)
     pet_left = max(pet - et_i, 0.0)
     swe, rain, melt = snow_step(swe, throughfall, temperature, mf, tt, k_ros=k_ros)
-    soil, et_s, overflow, drainage = soil_step(soil, rain + melt, k, smax, pet_left)
+    soil, et_s, overflow, drainage = soil_step(
+        soil, rain + melt, k, smax, pet_left, et_scale=et_scale,
+    )
 
     f_gw = min(max(f_gw, 0.0), 1.0)
     percolation = f_gw * drainage
@@ -76,6 +79,7 @@ def simulate(
     f_gw: float,
     direct_overflow: bool = False,
     k_ros: float = DEFAULT_K_ROS,
+    et_scale: float = 1.0,
     interception: float = 0.0,
     swe: float = 0.0,
     soil: float = 0.0,
@@ -97,6 +101,7 @@ def simulate(
             k_fast=k_fast, k_gw=k_gw, f_gw=f_gw,
             direct_overflow=direct_overflow,
             k_ros=k_ros,
+            et_scale=et_scale,
         )
         stores_i.append(interception)
         stores_swe.append(swe)

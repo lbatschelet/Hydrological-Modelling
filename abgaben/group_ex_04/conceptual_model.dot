@@ -1,0 +1,115 @@
+// Ex4 implemented model — Thur @ Jonschwil-Mühlau (CAMELS-CH 2303)
+// Render: python abgaben/group_ex_04/plot_conceptual_model.py
+
+digraph conceptual_model {
+  graph [
+    rankdir=TB
+    fontname="Helvetica"
+    nodesep=0.5
+    ranksep=0.45
+    pad=0.25
+    splines=true
+    bgcolor="white"
+    label="Ex4 conceptual model — what we actually run\n3 cover HRUs x 4 elev bands. Daily. P = Q + ET + dS."
+    labelloc=t
+    labeljust=l
+    fontsize=14
+  ]
+  node [
+    fontname="Helvetica"
+    fontsize=11
+    shape=box
+    style="rounded,filled"
+    fillcolor="#f2f2f2"
+    color="#666666"
+    penwidth=1
+    margin="0.12,0.06"
+  ]
+  edge [
+    color="#1a1a1a"
+    arrowsize=0.7
+    penwidth=1.4
+    fontname="Helvetica"
+    fontsize=9
+  ]
+
+  P [label="P, T, PET\nCAMELS mean; T lapsed per band"
+     style="rounded,filled,bold" fillcolor="#e3d4f5" color="#7a4fb5" fontcolor="#3d1f66"]
+  Q [label="Q @ Mühlau\nsum of weighted pathway Q"
+     style="rounded,filled,bold" fillcolor="#e3d4f5" color="#7a4fb5" fontcolor="#3d1f66"]
+  ETout [label="ET\ncanopy + soil"
+         style="rounded,filled,bold" fillcolor="#e3d4f5" color="#7a4fb5" fontcolor="#3d1f66"]
+
+  subgraph cluster_unit {
+    label="One pathway unit (each cover x band)"
+    fontsize=12
+    fontcolor="#1f6f8b"
+    style="rounded,dashed"
+    color="#3fa7c9"
+    penwidth=2
+
+    interc [shape=cylinder fillcolor="#d6ecf7" color="#2b7ea1" fontcolor="#123c4f"
+            label="Interception I\nImax (cover); ET from PET first"]
+    swe [shape=cylinder fillcolor="#d6ecf7" color="#2b7ea1" fontcolor="#123c4f"
+         label="Snowpack SWE\nTT rain/snow, mf melt\n+ ROS: k_ros * Prain * (T-TT)"]
+    soil [shape=cylinder fillcolor="#d6ecf7" color="#2b7ea1" fontcolor="#123c4f"
+          label="Soil S\nSmax, drainage k*S\nET ~ sqrt(S/Smax)"]
+    gw [shape=cylinder fillcolor="#d6ecf7" color="#2b7ea1" fontcolor="#123c4f"
+        label="Groundwater\nlinear store k_gw\nin: f_gw * drainage"]
+
+    tf [label="Throughfall\nI overflow"]
+    split [label="Rain / snow\nby T vs TT" shape=diamond fillcolor="#fff4d6" color="#c79a1e"]
+    melt [label="Melt\ndegree-day + ROS"]
+    over [label="Overflow -> Q\nS > Smax, same day"]
+    interf [label="Interflow -> Q\n(1-f_gw)*drainage"]
+    perc [label="Percolation\nf_gw * drainage"]
+    base [label="Baseflow -> Q\nk_gw * GW"]
+    eti [label="ET canopy"]
+    ets [label="ET soil"]
+
+    fast [style="rounded,filled,dashed" fillcolor="#f7f7f7" color="#aaaaaa" fontcolor="#777777"
+          label="Fast store\n(code has k_fast)\nOFF: direct overflow"]
+
+    interc -> tf
+    interc -> eti
+    tf -> split
+    split -> swe [label="T <= TT"]
+    split -> melt [label="T > TT\n(+rain)"]
+    swe -> melt
+    melt -> soil
+    split -> soil [label="rain"]
+    soil -> ets
+    soil -> over
+    soil -> interf
+    soil -> perc
+    perc -> gw
+    gw -> base
+  }
+
+  P -> interc
+  eti -> ETout [color="#8a44d4"]
+  ets -> ETout [color="#8a44d4"]
+  over -> Q [color="#8a44d4"]
+  interf -> Q [color="#8a44d4"]
+  base -> Q [color="#8a44d4"]
+
+  spatial [
+    shape=note
+    fillcolor="#fff8e7"
+    color="#c79a1e"
+    fontcolor="#5a4508"
+    fontsize=10
+    label="Spatial structure\l- Cover: forest / grass / quick (12 CORINE)\l- Elev: 4 equal-area bands, lapse -6.5 C/km\l- w = w_cover * w_band; Q = sum w*Qi\l- Calibrated: mf, TT, k_ros\l"
+  ]
+  omitted [
+    shape=note
+    fillcolor="#f5f5f5"
+    color="#999999"
+    fontcolor="#555555"
+    fontsize=10
+    label="Not modelled (vs perceptual)\l- Sublimation, capillary rise, deep loss G\l- Infiltration capacity (only Smax overflow)\l- Channel routing; PET = CAMELS pet_sim\l"
+  ]
+
+  {rank=same; Q; spatial}
+  {rank=same; ETout; omitted}
+}

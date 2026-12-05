@@ -1,0 +1,297 @@
+
+=== lumped: 9 params, maxiter=30, popsize=10 ===
+differential_evolution step 1: f(x)= -0.6373821152347343
+differential_evolution step 2: f(x)= -0.6509025895646985
+differential_evolution step 3: f(x)= -0.652020635912163
+differential_evolution step 4: f(x)= -0.6598972601626021
+differential_evolution step 5: f(x)= -0.6704407749128489
+differential_evolution step 6: f(x)= -0.6769996182229584
+differential_evolution step 7: f(x)= -0.6769996182229584
+differential_evolution step 8: f(x)= -0.6769996182229584
+differential_evolution step 9: f(x)= -0.6769996182229584
+differential_evolution step 10: f(x)= -0.6830200698049506
+differential_evolution step 11: f(x)= -0.6848375788580466
+differential_evolution step 12: f(x)= -0.6849390294855106
+differential_evolution step 13: f(x)= -0.6849390294855106
+differential_evolution step 14: f(x)= -0.686043540428355
+differential_evolution step 15: f(x)= -0.686043540428355
+differential_evolution step 16: f(x)= -0.6898930697988346
+differential_evolution step 17: f(x)= -0.6940972216630021
+differential_evolution step 18: f(x)= -0.6940972216630021
+Polishing solution with 'L-BFGS-B'
+lumped: done in 0.9 min, evals≈2590, best fitness=0.6958
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/best_lumped.json
+
+=== cover: 19 params, maxiter=35, popsize=10 ===
+differential_evolution step 1: f(x)= -0.6995262076328737
+differential_evolution step 2: f(x)= -0.6995262076328737
+differential_evolution step 3: f(x)= -0.6995262076328737
+differential_evolution step 4: f(x)= -0.710628519568217
+differential_evolution step 5: f(x)= -0.7148708792548099
+differential_evolution step 6: f(x)= -0.7148708792548099
+differential_evolution step 7: f(x)= -0.7148708792548099
+differential_evolution step 8: f(x)= -0.7210519795226517
+differential_evolution step 9: f(x)= -0.7210519795226517
+differential_evolution step 10: f(x)= -0.7216098809374213
+differential_evolution step 11: f(x)= -0.7249974723209144
+differential_evolution step 12: f(x)= -0.7311092563997196
+differential_evolution step 13: f(x)= -0.7311092563997196
+differential_evolution step 14: f(x)= -0.731765075389071
+differential_evolution step 15: f(x)= -0.731765075389071
+differential_evolution step 16: f(x)= -0.7371921597371919
+differential_evolution step 17: f(x)= -0.7413043976460342
+differential_evolution step 18: f(x)= -0.7413043976460342
+differential_evolution step 19: f(x)= -0.7468519529279247
+differential_evolution step 20: f(x)= -0.7534468389267011
+differential_evolution step 21: f(x)= -0.7534468389267011
+differential_evolution step 22: f(x)= -0.7534468389267011
+differential_evolution step 23: f(x)= -0.7534468389267011
+differential_evolution step 24: f(x)= -0.7534468389267011
+differential_evolution step 25: f(x)= -0.7534468389267011
+differential_evolution step 26: f(x)= -0.7551964855383135
+differential_evolution step 27: f(x)= -0.7551964855383135
+differential_evolution step 28: f(x)= -0.7551964855383135
+differential_evolution step 29: f(x)= -0.758845040300454
+differential_evolution step 30: f(x)= -0.7590561982580368
+differential_evolution step 31: f(x)= -0.7595747330532145
+differential_evolution step 32: f(x)= -0.7595747330532145
+differential_evolution step 33: f(x)= -0.7595747330532145
+Polishing solution with 'L-BFGS-B'
+cover: done in 14.1 min, evals≈10840, best fitness=0.7674
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/best_cover.json
+
+=== bands: 19 params, maxiter=25, popsize=8 ===
+differential_evolution step 1: f(x)= -0.727836410070634
+differential_evolution step 2: f(x)= -0.7404854078536024
+differential_evolution step 3: f(x)= -0.7404854078536024
+differential_evolution step 4: f(x)= -0.7425913972948539
+differential_evolution step 5: f(x)= -0.7564675113911771
+differential_evolution step 6: f(x)= -0.7564675113911771
+differential_evolution step 7: f(x)= -0.7564675113911771
+differential_evolution step 8: f(x)= -0.7733793279884994
+differential_evolution step 9: f(x)= -0.7733793279884994
+differential_evolution step 10: f(x)= -0.7733793279884994
+differential_evolution step 11: f(x)= -0.7733793279884994
+differential_evolution step 12: f(x)= -0.7741165399666737
+differential_evolution step 13: f(x)= -0.7827391469236903
+differential_evolution step 14: f(x)= -0.7911883013106715
+differential_evolution step 15: f(x)= -0.7911883013106715
+differential_evolution step 16: f(x)= -0.7911883013106715
+differential_evolution step 17: f(x)= -0.7911883013106715
+differential_evolution step 18: f(x)= -0.7911883013106715
+differential_evolution step 19: f(x)= -0.7911883013106715
+differential_evolution step 20: f(x)= -0.7926269769626479
+differential_evolution step 21: f(x)= -0.7926269769626479
+differential_evolution step 22: f(x)= -0.7926269769626479
+differential_evolution step 23: f(x)= -0.7926269769626479
+differential_evolution step 24: f(x)= -0.7943160193298109
+differential_evolution step 25: f(x)= -0.7943160193298109
+Polishing solution with 'L-BFGS-B'
+Traceback (most recent call last):
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibrate_all.py", line 318, in <module>
+    main()
+    ~~~~^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibrate_all.py", line 272, in main
+    x_b, fit_b = optimise("bands", cover_bounds(), obj_bands, maxiter=25, popsize=8)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibrate_all.py", line 196, in optimise
+    result = differential_evolution(
+        wrapped,
+    ...<10 lines>...
+        disp=True,
+    )
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/_lib/_util.py", line 306, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_differentialevolution.py", line 533, in differential_evolution
+    ret = solver.solve()
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_differentialevolution.py", line 1299, in solve
+    result = pf(
+        _f,
+    ...<2 lines>...
+        constraints=self.constraints
+    )
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_minimize.py", line 784, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+                           callback=callback, **options)
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_lbfgsb_py.py", line 420, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+           ~~~~~~~~~~~~~^^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_differentiable_functions.py", line 413, in fun_and_grad
+    self._update_grad()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_differentiable_functions.py", line 375, in _update_grad
+    self.g = self._wrapped_grad(self.x, f0=self.f)
+             ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_differentiable_functions.py", line 41, in __call__
+    g, dct = approx_derivative(
+             ~~~~~~~~~~~~~~~~~^
+        self.fun,
+        ^^^^^^^^^
+    ...<2 lines>...
+        **self.finite_diff_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_numdiff.py", line 611, in approx_derivative
+    J, _nfev = _dense_difference(fun_wrapped, x0, f0, h,
+               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                             use_one_sided, method,
+                             ^^^^^^^^^^^^^^^^^^^^^^
+                             mf)
+                             ^^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_numdiff.py", line 710, in _dense_difference
+    df = [f_eval - f0 for f_eval in f_evals]
+                                    ^^^^^^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_numdiff.py", line 912, in __call__
+    f = np.atleast_1d(self.fun(x, *self.args, **self.kwargs))
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/_lib/_util.py", line 544, in __call__
+    fx = self.f(np.copy(x), *self.args)
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/optimize/_differentialevolution.py", line 1294, in _f
+    return list(self._mapwrapper(self.func, np.atleast_2d(x)))[0]
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/.venv/lib/python3.14/site-packages/scipy/_lib/_util.py", line 529, in __call__
+    return self.f(x, *self.args)
+           ~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibrate_all.py", line 194, in wrapped
+    return objective(x)
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibrate_all.py", line 269, in obj_bands
+    q = run_bands(full, snow, params, weights, bands, z_ref)
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibrate_all.py", line 152, in run_bands
+    out = simulate_cover_elevation(
+        frame["P"].tolist(),
+    ...<10 lines>...
+        et_scale=snow["et_scale"],
+    )
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/hru_model.py", line 183, in simulate_cover_elevation
+    by_hru[key] = _accumulate(
+                  ~~~~~~~~~~~^
+        precip, t_band, pet, weight, params[cover],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        catchment_stores=catchment_stores,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/hru_model.py", line 56, in _accumulate
+    result = simulate(
+        precip,
+    ...<12 lines>...
+        et_scale=et_scale,
+    )
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/pathways.py", line 98, in simulate
+    interception, swe, soil, fast, groundwater, q, et = day_step(
+                                                        ~~~~~~~~^
+        p, t, e, interception, swe, soil, fast, groundwater,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        et_scale=et_scale,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/pathways.py", line 49, in day_step
+    soil, et_s, overflow, drainage = soil_step(
+                                     ~~~~~~~~~^
+        soil, rain + melt, k, smax, pet_left, et_scale=et_scale,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/soil_pathways.py", line 43, in soil_step
+    et = min(et_from_storage(storage, smax, pet, et_scale=et_scale), max(updated, 0.0))
+                                                                     ~~~^^^^^^^^^^^^^^
+KeyboardInterrupt
+nohup: python: No such file or directory
+Traceback (most recent call last):
+  File "/Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibrate_all.py", line 21, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+
+
+===== RESTART bands-only DE + capped polish Thu Dec  3 13:33:16 CET 2026 =====
+
+=== bands: 19 params, maxiter=25, popsize=8 ===
+
+===== RESTART2 bands Thu Dec  3 13:33:42 CET 2026 =====
+
+=== bands: 19 params, maxiter=25, popsize=8 ===
+
+===== STABLE bands start Thu Dec  3 13:34:54 CET 2026 =====
+
+=== bands: 19 params, maxiter=25, popsize=8 ===
+differential_evolution step 1: f(x)= -0.727836410070634
+differential_evolution step 2: f(x)= -0.7404854078536024
+differential_evolution step 3: f(x)= -0.7404854078536024
+differential_evolution step 4: f(x)= -0.7425913972948539
+differential_evolution step 5: f(x)= -0.7564675113911771
+differential_evolution step 6: f(x)= -0.7564675113911771
+differential_evolution step 7: f(x)= -0.7564675113911771
+differential_evolution step 8: f(x)= -0.7733793279884994
+
+===== PARALLEL bands 8 workers Thu Dec  3 13:43:07 CET 2026 =====
+
+=== bands: 19 params, maxiter=25, popsize=8, workers=8 ===
+differential_evolution step 1: f(x)= -0.727836410070634
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 2: f(x)= -0.7404854078536024
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 3: f(x)= -0.7404854078536024
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 4: f(x)= -0.7425913972948539
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 5: f(x)= -0.7564675113911771
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 6: f(x)= -0.7564675113911771
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 7: f(x)= -0.7564675113911771
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 8: f(x)= -0.7733793279884994
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 9: f(x)= -0.7733793279884994
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 10: f(x)= -0.7733793279884994
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 11: f(x)= -0.7733793279884994
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 12: f(x)= -0.7741165399666737
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 13: f(x)= -0.7827391469236903
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 14: f(x)= -0.7911883013106715
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 15: f(x)= -0.7911883013106715
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 16: f(x)= -0.7911883013106715
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 17: f(x)= -0.7911883013106715
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 18: f(x)= -0.7911883013106715
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 19: f(x)= -0.7911883013106715
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 20: f(x)= -0.7926269769626479
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 21: f(x)= -0.7926269769626479
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 22: f(x)= -0.7926269769626479
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 23: f(x)= -0.7926269769626479
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 24: f(x)= -0.7943160193298109
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+differential_evolution step 25: f(x)= -0.7943160193298109
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+bands: DE done in 5.1 min, fitness=0.7943
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+bands: polishing L-BFGS-B (maxiter=25, ~20 evals/step)
+bands: polish done in 4.6 min, fitness=0.8006
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/bands_checkpoint.json
+bands: total 9.7 min, best fitness=0.8006
+Wrote /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/best_bands.json
+
+========== SUMMARY ==========
+lumped   fitness=0.696  cal NSE=0.716 NL=0.699 bias=-0.076  |  val NSE=0.739 NL=0.662 bias=-0.072
+cover    fitness=0.767  cal NSE=0.775 NL=0.764 bias=+0.015  |  val NSE=0.774 NL=0.756 bias=+0.028
+bands    fitness=0.801  cal NSE=0.796 NL=0.807 bias=+0.004  |  val NSE=0.773 NL=0.806 bias=+0.023
+
+Hand-in params -> /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/best_params.txt
+Full JSON -> /Users/luba/Documents/GitHub/Hydrological-Modelling/abgaben/group_ex_04/calibration/

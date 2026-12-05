@@ -1,63 +1,49 @@
 # Group exercise 4 — Parameter estimation
 
-**Model:** pathways (interception → snow+ROS → soil → overflow / interflow / GW) as **3 land-cover HRUs × 4 elevation bands**. Cover soil params fixed; calibrate `mf`, `TT`, `k_ros`.
+Full scientific write-up and skill table: [`calibration/RESULTS.md`](calibration/RESULTS.md).
+
+## Run
 
 ```bash
 cd abgaben/group_ex_04
-python calibrate.py             # warmup / cal / val + sensitivity
-python check_water_balance.py   # ΣP = ΣQ + ΣET + ΔS
-python plot_events.py           # better + bad windows
+python calibrate_all.py --only bands --polish          # or all variants
+python check_water_balance.py
+python plot_events.py
+python plot_skill.py
+python plot_camels_compare.py
 ```
 
-## Structure
+Calibrated JSON: `calibration/best_{lumped,cover,bands}.json`.
 
-```
-P, T → interception → snow (+ROS) → soil
-                              ├─ overflow → Q (same day)
-                              ├─ interflow → Q
-                              └─ f_gw · drainage → GW → Q
-```
+## Model
 
-- **Cover:** 12 CAMELS CORINE columns → forest / grass / quick (renormalised). Weights @ 2303 ≈ 0.39 / 0.55 / 0.06.
-- **Bands:** 4 equal-area elev quartiles (≈ 665 / 869 / 1069 / 1813 m); T lapsed (−6.5 °C/km).
-- **ROS:** `melt_ros = min(SWE, k_ros · P_rain · max(T−TT, 0))`.
-- Ex03 reused: `interception`, `snow` (via `snow_ros`), `load`.
+Daily conceptual pathways: interception → snow (+ ROS) → soil → overflow / interflow / GW.  
+Soil ET: `et_scale · PET · √(S/Smax)` (availability-capped).  
+Structures compared: **lumped**, **3 cover HRUs**, **cover × 4 elevation bands**.
 
-## Periods
+## Calibration
 
-| | |
-|---|---|
-| Warmup | 1981–1982 |
-| Calibration | 1983–2009 |
-| Validation | 2010–2020 |
+- Warm-up 1981–82 · Cal 1983–2009 · Val 2010–2020  
+- DE (parallel) + capped L-BFGS-B  
+- Objective: `0.5·NSE + 0.5·NSE_log − 0.15·|bias|`
 
-## Best set (grid: mf × TT × k_ros)
+## Validation skill (calibrated)
 
-`mf=1.5`, `TT=0.5 °C`, `k_ros=0.2`
+| | Val NSE | Val NSE_log | Val bias |
+|--|---------|-------------|----------|
+| Lumped | 0.739 | 0.662 | −7.2% |
+| Cover HRUs | **0.774** | 0.756 | +2.8% |
+| Cover × bands | 0.773 | **0.806** | +2.3% |
 
-| | NSE | Nash-Log | Bias |
-|---|---|---|---|
-| **Cal** | 0.573 | 0.575 | −0.115 (too wet) |
-| **Val** | 0.603 | 0.590 | −0.116 |
+**Takeaway:** cover is the main structural gain vs lumped; bands match NSE but improve low flows.
 
-Val slightly above Cal here: period difficulty / no strong overfitting on this coarse snow–ROS grid (cover params fixed).
+## Events / figures
 
-## Sensitivity (one-at-a-time on cal)
+- `figures/structure_skill.png` — cal/val bars  
+- `figures/event_better_*.png` / `event_bad_*.png` — obs vs cover vs bands  
+- `figures/et_compare_*.png`, `q_compare_monthly_val.png` — vs CAMELS et_sim / Q_sim  
+- Better: summer 2010 · Bad: Feb 2020 ROS (peak still low / SWE-limited)
 
-| Parameter | Δ fitness |
-|---|---|
-| **TT** | **0.084** |
-| mf | 0.038 |
-| k_ros | 0.020 |
+## vs CAMELS sim (val)
 
-## Water balance
-
-`ΣP = ΣQ + ΣET + ΔS`, `S = I + SWE + soil + fast + GW` (area-weighted).
-
-- Cal 1983–2009: residual ≈ 0 → **OK**
-- Val 2010–2020: residual ≈ 0 → **OK**
-
-## Event plots
-
-- **Better** (`event_better_2010-07-09_…`): summer 2010 — timing roughly ok.
-- **Bad** (`event_bad_2020-01-28_…`): early Feb 2020 — **rain-on-snow** (MeteoSwiss). Peak still low: little SWE left in the pack when the rain hits; ROS cannot melt what is not there.
+Our ET is pushed toward CAMELS `et_sim` via `et_scale` (~2.9–3.0). Monthly regime and annual totals: see CAMELS compare figures.
