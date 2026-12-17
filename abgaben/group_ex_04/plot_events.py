@@ -17,13 +17,13 @@ from config import FIGURES_DIR, GAUGE, WARM_START  # noqa: E402
 from data import load_forcing, load_gauge_names, load_spatial, slice_dates  # noqa: E402
 from load import find_data_root  # noqa: E402
 from paths import HERE  # noqa: E402
+from plot_q_style import add_inverted_precip, merge_legends  # noqa: E402
 from plot_style import (  # noqa: E402
     OUTFLOW_COLOR,
     STORAGE_COLOR,
     apply_style,
     figure_note,
     set_title,
-    style_axes,
 )
 from run_model import (  # noqa: E402
     BANDS_PARAMS_PATH,
@@ -64,12 +64,20 @@ def plot_window(
         label="Cover × bands",
     )
     ax.set_ylabel("Discharge [mm/d]")
-    ax.set_ylim(bottom=0)
+    q_max = max(
+        float(period["Q"].max()),
+        float(period["Q_cover"].max()),
+        float(period["Q_bands"].max()),
+        1.0,
+    )
+    ax.set_ylim(0, q_max * 1.15)
+    ax.grid(True, axis="y", alpha=0.35)
+    ax_p = add_inverted_precip(ax, period["date"], period["P"])
     set_title(ax, title, subtitle=subtitle)
-    style_axes(ax)
+    merge_legends(ax, ax_p, loc="upper right")
     fig.autofmt_xdate(rotation=30, ha="right")
     figure_note(fig, note)
-    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.18, top=0.82)
+    fig.subplots_adjust(left=0.08, right=0.90, bottom=0.18, top=0.82)
     fig.savefig(out, bbox_inches=None, pad_inches=0.3)
     plt.close(fig)
     print(f"Saved: {out}")
